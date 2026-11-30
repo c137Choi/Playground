@@ -97,20 +97,20 @@ extension UIApplication {
     
     /// UIApplication.openURL的封装方法
     /// - Parameters:
-    ///   - urlToOpen: 传入URL
+    ///   - url: 传入URL
     ///   - options: 参数(带默认值)
     ///   - completionHandler: 完成回调
-    static func openURL(_ urlToOpen: URL,
+    static func openURL(_ url: URL,
                         options: [OpenExternalURLOptionsKey : Any] = [:],
                         completionHandler: ((Bool) -> Void)? = nil) {
-        guard shared.canOpenURL(urlToOpen) else {
+        guard shared.canOpenURL(url) else {
             assertionFailure("Can't open the given URL. Check and re-check.")
             return
         }
         if #available(iOS 10, *) {
-            shared.open(urlToOpen, options: options, completionHandler: completionHandler)
+            shared.open(url, options: options, completionHandler: completionHandler)
         } else {
-            shared.openURL(urlToOpen)
+            shared.openURL(url)
         }
     }
 }

@@ -25,6 +25,8 @@ nonisolated struct DirectionalRange<Bound>: Equatable where Bound: Comparable {
     var range: ClosedRange<Bound>
 }
 
+nonisolated extension DirectionalRange: Sendable where Bound: Sendable {}
+
 nonisolated extension DirectionalRange {
     
     /// 根据起止值初始化

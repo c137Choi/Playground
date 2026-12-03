@@ -34,6 +34,8 @@ extension Reactive where Base == AVPlayer {
                 let queue = DispatchQueue(label: "com.observing.playback", qos: .userInitiated, autoreleaseFrequency: .workItem)
                 /// 采样间隔(按60fps计算)
                 let interval = CMTime(value: 1, timescale: preferredFPS)
+                /// CIContext | 提前创建并在每帧复用, 避免每帧新建
+                let ciContext = CIContext(options: .empty)
                 /// 观察者
                 let timeObserver = base.addPeriodicTimeObserver(forInterval: interval, queue: queue) { currentTime in
                     /// CVPixelBuffer
@@ -41,7 +43,7 @@ extension Reactive where Base == AVPlayer {
                     /// -> CIImage
                     let ciImage = CIImage(cvImageBuffer: cvImageBuffer)
                     /// -> CGImage
-                    guard let cgImage = CIContext(options: .empty).createCGImage(ciImage, from: ciImage.extent) else { return }
+                    guard let cgImage = ciContext.createCGImage(ciImage, from: ciImage.extent) else { return }
                     /// -> AVKeyFrame
                     let keyFrame = AVKeyFrame(currentTime: currentTime, duration: duration, cgImage: cgImage)
                     /// 发送

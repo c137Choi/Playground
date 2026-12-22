@@ -7,7 +7,7 @@
 import Network
 
 /// IPv4配置
-struct IPv4Config: CustomStringConvertible {
+nonisolated struct IPv4Config: CustomStringConvertible {
     /// IP地址
     var ip: IPv4Address?
     /// 子网掩码
@@ -26,7 +26,17 @@ struct IPv4Config: CustomStringConvertible {
     }
 }
 
-extension NWPath {
+nonisolated extension NWPath {
+    
+    /// 默认网关的 IPv4 地址 | 未连接网络时为 nil
+    var gateway: IPv4Address? {
+        for element in gateways {
+            if case .hostPort(.ipv4(let v4GatewayIP), _) = element {
+                return v4GatewayIP
+            }
+        }
+        return nil
+    }
     
     var ipv4Config: IPv4Config? {
         

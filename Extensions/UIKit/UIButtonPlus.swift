@@ -120,9 +120,23 @@ extension UIButton: UIButtonCompatibleAPIs {
 extension ReactiveCompatible where Self: UIButton {
     
     static func filled(_ configSetup: UIButtonConfigurationSetup) -> Self {
-        UIButton.Configuration.filled(configSetup).transform {
-            self.init(frame: .zero).with(new: \.configuration, $0)
-        }
+        configured(.filled(configSetup))
+    }
+    
+    static func gray(_ configSetup: UIButtonConfigurationSetup) -> Self {
+        configured(.gray(configSetup))
+    }
+    
+    static func tinted(_ configSetup: UIButtonConfigurationSetup) -> Self {
+        configured(.tinted(configSetup))
+    }
+    
+    static func plain(_ configSetup: UIButtonConfigurationSetup) -> Self {
+        configured(.plain(configSetup))
+    }
+    
+    private static func configured(_ configuration: UIButton.Configuration) -> Self {
+        self.init(frame: .zero).with(new: \.configuration, configuration)
     }
 }
 
